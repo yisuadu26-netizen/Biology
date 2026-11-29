@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology for Grades 9–12</title>
+<meta name="description" content="Free biology lessons for Grade 9–12 students: cells, skeletal, circulatory, lymphatic, digestive, nervous and reproductive systems, and plants.">
+<style>
+:root{
+  --bg:#F2F6F3; --surface:#FFFFFF; --ink:#14302A; --muted:#546A62; --line:#D3DFD8;
+  --brand:#2E7D4F; --brand-ink:#FFFFFF; --good:#1E7A3C; --bad:#B8332A; --soft:#E6EFE9;
+  --font:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0E1815; --surface:#15241F; --ink:#E5F0EA; --muted:#9DB5AB; --line:#26403A;
+  --brand:#4FB57A; --brand-ink:#0E1815; --good:#5FD08A; --bad:#FF8A80; --soft:#1B2E28;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.65}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+.bar{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+.logo{font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.search{flex:1;min-width:0}
+.search input{width:100%;font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.icon-btn{font:inherit;font-size:18px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;cursor:pointer}
+
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:0 0 6px;font-weight:800}
+.hero p.lead{margin:0 0 20px;color:var(--muted)}
+.qod{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--brand);border-radius:6px 14px 14px 6px;padding:16px 18px}
+.qod h2{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--muted)}
+.qod .q{font-weight:600;font-size:18px;margin:0 0 10px}
+
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{margin:10px 0 0;font-size:15px;color:var(--muted)}
+
+.list-title{font-size:22px;margin:30px 0 12px}
+.topics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:700px){.topics{grid-template-columns:1fr 1fr}}
+.topics a{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:6px 14px 14px 6px;padding:12px 14px}
+.topics a:hover{background:var(--soft)}
+.topics .ic{font-size:28px;line-height:1}
+.topics .t{font-weight:800;font-size:18px;line-height:1.3}
+.topics .s{font-size:14px;color:var(--muted);line-height:1.45}
+.topics .sc{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap;color:var(--good)}
+
+.lesson-head{background:var(--c);color:#fff;padding:26px 0 22px}
+.lesson-head a.back{color:#fff;opacity:.9;font-size:15px;text-decoration:none}
+.lesson-head h1{margin:6px 0 4px;font-size:clamp(28px,6vw,40px);line-height:1.2;font-weight:800}
+.lesson-head p{margin:0;opacity:.95}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.toc a{font-size:14px;text-decoration:none;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+section.sec{margin:26px 0}
+section.sec h2{font-size:22px;line-height:1.3;margin:0 0 8px;padding-left:12px;border-left:6px solid var(--c)}
+section.sec p{margin:0 0 10px}
+section.sec ul{margin:0 0 10px;padding-left:22px}
+section.sec li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:15.5px;line-height:1.5}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:700}
+tr:last-child td,tr:last-child th{border-bottom:0}
+tbody th{background:transparent}
+.terms{display:grid;gap:8px;margin:0}
+.terms div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.terms dt{font-weight:800}
+.terms dd{margin:0;color:var(--muted);font-size:15.5px}
+
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0 24px}
+.quiz .qn{margin:18px 0 8px;font-weight:600}
+.quiz .qwrap:first-child .qn{margin-top:4px}
+.score{position:sticky;bottom:10px;margin-top:16px;background:var(--brand);color:var(--brand-ink);border-radius:12px;padding:10px 14px;font-weight:800;text-align:center}
+.btn{font:inherit;font-weight:600;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pn{display:flex;justify-content:space-between;gap:10px;margin:28px 0}
+.pn a{flex:1;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}
+.pn a.n{text-align:right}
+.found{margin:14px 0;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.found a{font-weight:800}
+.found span{display:block;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 30px;color:var(--muted);font-size:14px}
+@media print{.bar,.quiz,.pn,.toc,.row,footer{display:none}.lesson-head{background:none;color:#000}.lesson-head a{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Back to home">🧬 Biology</a>
+    <div class="search"><input id="q" type="search" placeholder="Search: heart, cell, enzyme..." aria-label="Search the site"></div>
+    <button class="icon-btn" id="theme" aria-label="Switch light or dark theme">🌓</button>
+  </div>
+</header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer><div class="wrap">Free biology lessons for Grade 9–12 students. Prepared by <strong>[Teacher name]</strong> · [School name]</div></footer>
+
+<script>
+/* ============ LESSON CONTENT ============ */
+const TOPICS = [
+/* ---------- 1. CELLS ---------- */
+{
+ id:"cell", icon:"🔬", color:"#2E7D4F", title:"The Cell", sub:"The unit of life, cell parts, cell division",
+ intro:"All living things are made of cells. Understanding the cell is the foundation for understanding every body system.",
+ sections:[
+  {h:"What is a cell?", p:[
+   "The cell is the basic structural and functional unit of life. Every living organism is made of one cell (for example, bacteria) or many cells (for example, humans and trees).",
+   "In 1665 Robert Hooke looked at a thin slice of cork under a microscope, saw tiny box-like compartments and named them 'cells'. Anton van Leeuwenhoek was the first to observe living cells."]},
+  {h:"Cell theory", ul:[
+   "All living organisms are made of one or more cells.",
+   "The cell is the basic unit of structure and function in living things.",
+   "All cells come from existing cells (Rudolf Virchow)."]},
+  {h:"Cell parts and their functions", table:{head:["Cell part","Function"],rows:[
+   ["Cell membrane","Surrounds the cell and controls what enters and leaves (partially permeable)."],
+   ["Cytoplasm","Jelly-like fluid where organelles are held and many chemical reactions take place."],
+   ["Nucleus","Contains DNA (genetic material); controls the activities of the cell."],
+   ["Mitochondria","Release energy (ATP) from glucose; called the 'powerhouse of the cell'."],
+   ["Ribosomes","Make proteins."],
+   ["Endoplasmic reticulum","Makes and transports proteins and lipids."],
+   ["Golgi apparatus","Packages proteins and sends them where they are needed."],
+   ["Lysosomes","Use enzymes to digest worn-out cell parts and germs."],
+   ["Vacuole","Stores water and substances; large in plant cells."],
+   ["Chloroplasts (plants only)","Contain chlorophyll; where photosynthesis takes place."],
+   ["Cell wall (plants only)","Made of cellulose; gives the cell shape and strength."]]}},
+  {h:"Animal cell and plant cell: differences", table:{head:["Feature","Animal cell","Plant cell"],rows:[
+   ["Cell wall","Absent","Present (cellulose)"],
+   ["Chloroplasts","Absent","Present"],
+   ["Vacuole","Small or absent","One large central vacuole"],
+   ["Shape","Round or irregular","Fixed, often rectangular"],
+   ["Stored food","Glycogen","Starch"]]}},
+  {h:"Prokaryotic and eukaryotic cells", ul:[
+   "Prokaryotic cells (for example, bacteria): no true nucleus; DNA floats in the cytoplasm; no membrane-bound organelles; very small.",
+   "Eukaryotic cells (animals, plants, fungi): a true nucleus surrounded by a membrane and membrane-bound organelles; larger than prokaryotic cells."]},
+  {h:"Cell division", p:["Cells divide for growth, repair of damaged tissue and reproduction. There are two types of division:"], ul:[
+   "Mitosis: one cell divides into two identical daughter cells; the chromosome number stays the same. Used for growth and repair. Stages: prophase → metaphase → anaphase → telophase.",
+   "Meiosis: happens in reproductive organs to make gametes (eggs and sperm). One cell divides into four different cells, each with half the chromosomes (in humans 46 → 23). Fertilisation restores the number to 46."]},
+  {h:"How substances cross the cell membrane", ul:[
+   "Diffusion: movement of particles from high to low concentration without using energy (for example, oxygen).",
+   "Osmosis: movement of water through a partially permeable membrane from a region of high water concentration to a region of low water concentration.",
+   "Active transport: movement of substances from low to high concentration; uses energy (ATP)."]}
+ ],
+ terms:[["Cell","The basic unit of life"],["Organelle","A part inside a cell with a specific job"],["Chromosome","A structure in which DNA is packed"],["Enzyme","A protein that speeds up chemical reactions"],["ATP","The energy currency molecule of the cell"]],
+ quiz:[
+  {q:"Which cell part is called the 'powerhouse of the cell'?",o:["Ribosome","Mitochondrion","Golgi apparatus","Lysosome"],a:1,e:"Mitochondria release energy (ATP) from glucose."},
+  {q:"Which of these is found only in plant cells?",o:["Cell membrane","Nucleus","Cell wall","Mitochondrion"],a:2,e:"The cell wall (cellulose) is found only in plant cells."},
+  {q:"What does meiosis produce?",o:["Two identical cells","Four different cells with half the chromosome number","One large cell","Two dead cells"],a:1,e:"Meiosis makes gametes (eggs and sperm) and halves the chromosome number."},
+  {q:"What is the movement of water through a partially permeable membrane called?",o:["Diffusion","Osmosis","Active transport","Mitosis"],a:1,e:"Osmosis is the movement of water."},
+  {q:"Which cell part makes proteins?",o:["Ribosome","Vacuole","Chloroplast","Cell membrane"],a:0,e:"Ribosomes make proteins."}
+ ]
+},
+/* ---------- 2. SKELETAL ---------- */
+{
+ id:"skeletal", icon:"🦴", color:"#8A6A3A", title:"The Skeletal System", sub:"Bones, joints and functions",
+ intro:"The skeleton is the body's frame. It supports the body, protects organs and makes movement possible.",
+ sections:[
+  {h:"Functions of the skeleton", ul:[
+   "Support: gives the body shape and strength.",
+   "Protection: the skull protects the brain; the rib cage protects the heart and lungs; the vertebral column protects the spinal cord.",
+   "Movement: muscles attach to bones and pull on them to produce movement.",
+   "Making blood cells: red and white blood cells are made in the bone marrow.",
+   "Storing minerals: calcium and phosphorus are stored in bones."]},
+  {h:"Number and divisions of bones", p:["An adult has 206 bones. A baby has more than 270; as the child grows, some bones fuse together. The skeleton has two main parts:"], table:{head:["Division","Includes"],rows:[
+   ["Axial skeleton (80)","Skull, vertebral column, ribs (12 pairs), sternum"],
+   ["Appendicular skeleton (126)","Shoulder girdle, arms, hands, pelvic girdle, legs, feet"]]}},
+  {h:"The vertebral column", p:["The backbone has 33 vertebrae:"], ul:[
+   "Cervical (neck): 7",
+   "Thoracic (chest): 12 (attached to the ribs)",
+   "Lumbar (lower back): 5",
+   "Sacrum: 5 fused",
+   "Coccyx (tail bone): 4 fused"]},
+  {h:"Types of bones", table:{head:["Type","Example"],rows:[
+   ["Long bone","Femur (thigh), humerus (upper arm)"],
+   ["Short bone","Wrist and ankle bones"],
+   ["Flat bone","Skull, shoulder blade, ribs"],
+   ["Irregular bone","Vertebrae"]]}},
+  {h:"Joints", p:["A joint is where two or more bones meet."], table:{head:["Type","Example","Movement"],rows:[
+   ["Fixed","Skull bones","None"],
+   ["Ball-and-socket","Shoulder, hip","All directions"],
+   ["Hinge","Knee, elbow","Bending and straightening in one direction"],
+   ["Pivot","Neck (skull on the first vertebra)","Rotation"],
+   ["Gliding","Wrist","Sliding"]]}},
+  {h:"Ligaments, tendons and cartilage", ul:[
+   "Ligament: joins bone to bone.",
+   "Tendon: joins muscle to bone.",
+   "Cartilage: smooth tissue at the ends of bones in joints; reduces friction."]},
+  {h:"Skeletal disorders and care", ul:[
+   "Fracture: a broken bone; it needs to be kept still while it heals.",
+   "Rickets: in children, lack of vitamin D or calcium makes bones soft and bent.",
+   "Osteoporosis: bones lose density and become fragile; more common in older people.",
+   "Arthritis: swelling and pain in the joints.",
+   "Care: eat calcium-rich foods (milk, legumes, leafy vegetables), get sunlight (vitamin D), exercise regularly and keep good posture."]}
+ ],
+ terms:[["Vertebra","A bone of the backbone"],["Bone marrow","Soft tissue inside bones where blood cells are made"],["Ligament","Tissue that joins bone to bone"],["Tendon","Tissue that joins muscle to bone"],["Calcium","A mineral that hardens bones"]],
+ quiz:[
+  {q:"How many bones does an adult skeleton have?",o:["106","206","306","256"],a:1,e:"An adult has 206 bones."},
+  {q:"Where are blood cells made?",o:["In ligaments","In bone marrow","In cartilage","In muscle"],a:1,e:"Red and white blood cells are made in bone marrow."},
+  {q:"Which type of joint is found in the shoulder and hip?",o:["Ball-and-socket","Hinge","Pivot","Fixed"],a:0,e:"Ball-and-socket joints allow movement in all directions."},
+  {q:"What does a ligament join?",o:["Muscle to bone","Bone to bone","Skin to muscle","Nerve to bone"],a:1,e:"Tendons join muscle to bone; ligaments join bone to bone."},
+  {q:"Which disease in children is caused by lack of vitamin D?",o:["Rickets","Osteoporosis","Fracture","Arthritis"],a:0,e:"Rickets makes bones soft and bent."}
+ ]
+},
+/* ---------- 3. CIRCULATORY ---------- */
+{
+ id:"circulatory", icon:"❤️", color:"#B8332A", title:"The Circulatory System", sub:"Heart, blood vessels and blood",
+ intro:"The circulatory system carries oxygen and nutrients to cells and takes waste away.",
+ sections:[
+  {h:"Parts of the system", ul:[
+   "Heart: a muscular pump that pushes blood around the body.",
+   "Blood vessels: arteries, veins and capillaries.",
+   "Blood: the liquid tissue that flows through the vessels."]},
+  {h:"The heart", p:["The human heart lies in the chest between the lungs, tilted slightly to the left, and is about the size of a fist. It has four chambers:"], table:{head:["Chamber","Function"],rows:[
+   ["Right atrium","Receives deoxygenated blood from the body."],
+   ["Right ventricle","Pumps blood to the lungs."],
+   ["Left atrium","Receives oxygenated blood from the lungs."],
+   ["Left ventricle","Pumps oxygenated blood through the aorta to the whole body; has the thickest wall."]]}},
+  {h:"Heart valves and heartbeat", p:["Valves make sure blood flows in one direction only and does not flow backwards. The 'lub-dub' sound is the sound of valves closing. A normal resting heart rate for an adult is about 60–100 beats per minute."]},
+  {h:"Double circulation", ul:[
+   "Pulmonary circulation: heart (right side) → lungs → heart (left side). Blood picks up oxygen and gives off carbon dioxide.",
+   "Systemic circulation: heart (left side) → body → heart (right side). Blood delivers oxygen and nutrients to cells.",
+   "Blood passes through the heart twice in one complete circuit, so it is called a double circulation."]},
+  {h:"Types of blood vessels", table:{head:["Vessel","Direction","Features"],rows:[
+   ["Artery","Away from the heart","Thick, elastic wall; high pressure; pulse can be felt"],
+   ["Vein","Towards the heart","Thin wall; low pressure; has valves to stop backflow"],
+   ["Capillary","Between arteries and veins","Wall is one cell thick; exchange of substances and gases happens here"]]}},
+  {h:"Components of blood", table:{head:["Component","Function"],rows:[
+   ["Plasma (about 55% of blood)","Watery liquid that carries nutrients, hormones and waste."],
+   ["Red blood cells","Contain haemoglobin; carry oxygen. They have no nucleus."],
+   ["White blood cells","Defend the body against disease-causing germs."],
+   ["Platelets","Help blood clot and stop bleeding."]]}},
+  {h:"Blood groups", p:["In the ABO system there are four blood groups: A, B, AB and O. There is also the Rh factor (positive or negative). Blood groups must be matched before a transfusion. Group O can be given to many other groups, and group AB (positive) can receive from all groups."]},
+  {h:"Blood pressure and common disorders", ul:[
+   "Normal blood pressure is about 120/80 mmHg (the top number is when the heart contracts, the bottom when it relaxes).",
+   "High blood pressure damages the heart and vessels; eating less salt and exercising helps.",
+   "Anaemia: too few red blood cells or too little haemoglobin; iron-rich foods (dark leafy vegetables, legumes, meat) help.",
+   "Atherosclerosis: fat builds up on artery walls and can cause heart attack and stroke."]}
+ ],
+ terms:[["Aorta","The largest artery, leaving the left ventricle"],["Haemoglobin","An iron-containing protein in red cells that carries oxygen"],["Plasma","The liquid part of blood"],["Platelet","A cell fragment that helps blood clot"],["Pulse","The heartbeat felt in an artery"]],
+ quiz:[
+  {q:"How many chambers does the heart have?",o:["2","3","4","6"],a:2,e:"Two atria and two ventricles make four."},
+  {q:"Which chamber pumps oxygenated blood to the whole body?",o:["Right atrium","Right ventricle","Left atrium","Left ventricle"],a:3,e:"The left ventricle pumps blood through the aorta."},
+  {q:"Which blood component helps blood to clot?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:2,e:"Platelets help stop bleeding."},
+  {q:"In which blood vessel does exchange of substances and gases happen?",o:["Artery","Vein","Capillary","Aorta"],a:2,e:"Capillary walls are one cell thick, so exchange happens there."},
+  {q:"What is a normal blood pressure, approximately?",o:["60/40","120/80","200/120","90/150"],a:1,e:"About 120/80 mmHg."}
+ ]
+},
+/* ---------- 4. LYMPHATIC ---------- */
+{
+ id:"lymphatic", icon:"🛡️", color:"#1F7A7A", title:"The Lymphatic System", sub:"Lymph, lymph nodes and immunity",
+ intro:"The lymphatic system works with the circulatory system. It balances body fluids and helps defend the body against disease.",
+ sections:[
+  {h:"Parts of the lymphatic system", ul:[
+   "Lymph: fluid that leaks out of blood capillaries and surrounds cells; once it enters lymph vessels it is called lymph. It is colourless or milky.",
+   "Lymph vessels: thin vessels that carry lymph; they have valves to stop backflow.",
+   "Lymph nodes: small bean-shaped organs found in the neck, armpits and groin; they filter lymph.",
+   "Spleen: an organ on the left side of the abdomen; destroys old red blood cells and filters blood.",
+   "Thymus: a gland behind the breastbone where T lymphocytes mature.",
+   "Tonsils: in the throat; they help defend against germs entering through the mouth and nose."]},
+  {h:"Functions of the lymphatic system", ul:[
+   "Collects excess tissue fluid and returns it to the blood (fluid balance).",
+   "Absorbs fats and fat-soluble vitamins from the small intestine (through lymph vessels called lacteals).",
+   "Defends the body: lymphocytes (B cells and T cells) in the lymph nodes fight germs."]},
+  {h:"Compared with the circulatory system", table:{head:["Feature","Circulatory system","Lymphatic system"],rows:[
+   ["Pump","Heart","None"],
+   ["Circuit","Closed loop","One-way, towards the heart"],
+   ["Fluid","Blood","Lymph"],
+   ["What moves the fluid","Contraction of the heart","Contraction of skeletal muscles and valves"]]}},
+  {h:"Immunity", p:["When germs enter the body, lymph nodes become active and may swell; for example, glands in the neck swell during a throat infection. B cells make antibodies. Vaccines prepare the immune system by teaching the body to recognise a germ before it attacks."]},
+  {h:"Disorders of the lymphatic system", ul:[
+   "Swollen lymph nodes: usually caused by infection.",
+   "Lymphatic filariasis (elephantiasis): a parasitic worm spread by mosquitoes blocks lymph vessels and causes severe swelling, usually in the legs.",
+   "Lymphoma: cancer of lymph cells."]}
+ ],
+ terms:[["Lymph","Fluid that flows in lymph vessels"],["Lymphocyte","A type of white blood cell that fights disease"],["Antibody","A protein that attacks germs"],["Lacteal","A lymph vessel in the intestine that absorbs fat"]],
+ quiz:[
+  {q:"Where does lymph finally return?",o:["To the lungs","To the blood circulation","To the kidneys","To the brain"],a:1,e:"Lymph drains back into veins and joins the blood."},
+  {q:"What is the main job of lymph nodes?",o:["Pump blood","Filter lymph and fight germs","Digest food","Make hormones"],a:1,e:"Lymph nodes filter lymph and lymphocytes fight germs."},
+  {q:"In which organ do T lymphocytes mature?",o:["Spleen","Thymus","Tonsil","Heart"],a:1,e:"The thymus is where T cells mature."},
+  {q:"How does the lymphatic system differ from the circulatory system?",o:["It has no heart-like pump","It carries only oxygen","It is a closed circuit","It contains blood"],a:0,e:"Lymph moves by muscle contraction and valves."},
+  {q:"What are lymph vessels that absorb fat in the intestine called?",o:["Capillaries","Lacteals","Aortas","Veins"],a:1,e:"Lacteals are found in the villi of the small intestine."}
+ ]
+},
+/* ---------- 5. DIGESTIVE ---------- */
+{
+ id:"digestive", icon:"🍽️", color:"#B26A00", title:"The Digestive System", sub:"Mouth to large intestine, enzymes, absorption",
+ intro:"Food must be broken into small molecules before cells can use it. The digestive system does this work.",
+ sections:[
+  {h:"Stages of digestion", ul:[
+   "Ingestion: food enters the mouth.",
+   "Digestion: mechanical (chewing, churning) and chemical (by enzymes).",
+   "Absorption: digested nutrients pass into the blood.",
+   "Egestion: undigested waste leaves the body as faeces."]},
+  {h:"Journey of food", table:{head:["Organ","What it does"],rows:[
+   ["Mouth","Teeth chew food; salivary glands make saliva. Amylase in saliva begins breaking down starch into sugar."],
+   ["Oesophagus","Pushes food to the stomach by peristalsis (waves of muscle contraction)."],
+   ["Stomach","A muscular bag. Hydrochloric acid (HCl) kills germs; pepsin begins digesting protein. Mucus protects the stomach wall from the acid."],
+   ["Small intestine","About 6–7 m long. Digestion is completed here and most absorption takes place. Finger-like villi increase the surface area."],
+   ["Large intestine","About 1.5 m long. Absorbs water and salts and forms faeces."],
+   ["Rectum and anus","Faeces are stored in the rectum and leave through the anus."]]}},
+  {h:"Accessory organs", ul:[
+   "Liver: makes bile (which breaks fat into droplets), stores nutrients and breaks down toxins.",
+   "Gall bladder: stores bile and releases it into the small intestine.",
+   "Pancreas: makes digestive enzymes (amylase, protease, lipase) and also makes insulin."]},
+  {h:"Main enzymes", table:{head:["Enzyme","Digests","Products"],rows:[
+   ["Amylase","Starch (carbohydrate)","Sugars (maltose, glucose)"],
+   ["Pepsin / protease","Protein","Amino acids"],
+   ["Lipase","Fat","Fatty acids and glycerol"]]}},
+  {h:"How villi work", p:["The inner wall of the small intestine is covered with villi, so its surface area for absorption is very large. Each villus has a thin wall, a network of capillaries and one lacteal. Glucose and amino acids pass into the blood; fats pass into the lacteal."]},
+  {h:"A balanced diet", ul:[
+   "Carbohydrates (injera, maize, potatoes): energy.",
+   "Proteins (legumes, eggs, milk, meat): growth and repair.",
+   "Fats: energy store and carry some vitamins.",
+   "Vitamins and minerals: protection from disease and healthy body function.",
+   "Water and fibre: help digestion and healthy bowel movement."]},
+  {h:"Digestive problems and prevention", ul:[
+   "Diarrhoea: often caused by dirty water or food; oral rehydration solution (ORS) prevents dehydration.",
+   "Stomach ulcer: often caused by the bacterium Helicobacter pylori.",
+   "Hepatitis: inflammation of the liver, which can be caused by viruses.",
+   "Prevention: wash hands, drink boiled or treated water, cover food and use latrines."]}
+ ],
+ terms:[["Peristalsis","Waves of muscle contraction that push food along"],["Bile","Liquid made by the liver that breaks fat into droplets"],["Villi","Finger-like projections in the small intestine"],["Enzyme","A protein that speeds up digestion"]],
+ quiz:[
+  {q:"Where does starch digestion begin?",o:["Stomach","Mouth","Large intestine","Liver"],a:1,e:"Amylase in saliva begins digesting starch."},
+  {q:"Where is most food absorbed?",o:["Stomach","Small intestine","Oesophagus","Rectum"],a:1,e:"The small intestine has villi, giving a large absorbing surface."},
+  {q:"Where is bile made?",o:["Pancreas","Gall bladder","Liver","Stomach"],a:2,e:"The liver makes bile; the gall bladder stores it."},
+  {q:"Which nutrient does pepsin digest?",o:["Starch","Fat","Protein","Vitamins"],a:2,e:"Pepsin digests protein in the stomach."},
+  {q:"What is the main job of the large intestine?",o:["Digest protein","Absorb water","Make bile","Digest fat"],a:1,e:"The large intestine absorbs water and salts."}
+ ]
+},
+/* ---------- 6. NERVOUS ---------- */
+{
+ id:"nervous", icon:"🧠", color:"#6246B0", title:"The Nervous System", sub:"Brain, spinal cord, nerves and reflexes",
+ intro:"The nervous system receives information from inside and outside the body and responds quickly, using electrical and chemical signals.",
+ sections:[
+  {h:"Parts of the nervous system", table:{head:["Part","Includes"],rows:[
+   ["Central nervous system (CNS)","Brain and spinal cord"],
+   ["Peripheral nervous system (PNS)","Nerves running from the CNS to the whole body"]]},
+   p:["The peripheral system has two parts. The somatic system controls voluntary muscles. The autonomic system controls the heart, gut and glands without conscious control; it is divided into the sympathetic ('fight or flight') and parasympathetic ('rest and digest') systems."]},
+  {h:"The neuron (nerve cell)", p:["The neuron is the basic cell of the nervous system."], ul:[
+   "Dendrites: receive signals from other cells.",
+   "Cell body: contains the nucleus.",
+   "Axon: carries the signal away from the cell body; covered by a fatty myelin sheath that speeds up the signal.",
+   "Synapse: a tiny gap between two neurons; the signal crosses it using chemicals called neurotransmitters."]},
+  {h:"Types of neurons", table:{head:["Type","Function"],rows:[
+   ["Sensory neuron","Carries signals from sense organs to the CNS."],
+   ["Relay neuron","Passes signals within the CNS."],
+   ["Motor neuron","Carries instructions from the CNS to muscles and glands."]]}},
+  {h:"The brain", table:{head:["Part","Function"],rows:[
+   ["Cerebrum","Thinking, memory, language, voluntary movement and interpreting senses."],
+   ["Cerebellum","Balance and coordination of muscles."],
+   ["Medulla oblongata","Automatic functions such as heart rate, breathing and swallowing."],
+   ["Hypothalamus","Controls body temperature, hunger, thirst and hormones."]]}},
+  {h:"Reflex action", p:["A reflex is a fast, automatic response that passes through the spinal cord without waiting for the brain; for example, pulling your hand away from something hot. It protects the body from harm. The reflex arc:"], ul:[
+   "The receptor detects the stimulus.",
+   "A sensory neuron carries the signal to the spinal cord.",
+   "A relay neuron in the spinal cord passes the signal on.",
+   "A motor neuron carries the instruction to the muscle.",
+   "The effector (muscle) contracts."]},
+  {h:"Disorders of the nervous system", ul:[
+   "Meningitis: inflammation of the membranes around the brain, caused by bacteria or viruses.",
+   "Stroke: blood supply to part of the brain is cut off.",
+   "Epilepsy: abnormal electrical activity in the brain causing seizures.",
+   "Parkinson's disease: a gradually worsening movement disorder.",
+   "Care: get enough sleep, wear a helmet on a bicycle or motorbike, and avoid alcohol and drugs."]}
+ ],
+ terms:[["Neuron","A nerve cell"],["Synapse","The gap between two neurons"],["Myelin","The fatty sheath around an axon"],["Reflex","A fast, automatic response"],["Neurotransmitter","A chemical messenger that crosses a synapse"]],
+ quiz:[
+  {q:"Which part of a neuron carries the signal away from the cell body?",o:["Dendrite","Axon","Nucleus","Synapse"],a:1,e:"The axon carries signals away from the cell body."},
+  {q:"Which part of the brain controls balance and coordination?",o:["Cerebrum","Cerebellum","Medulla","Hypothalamus"],a:1,e:"The cerebellum controls balance and coordination."},
+  {q:"Which part of the brain controls heart rate and breathing?",o:["Cerebrum","Cerebellum","Medulla oblongata","Dendrite"],a:2,e:"The medulla oblongata controls automatic functions."},
+  {q:"What is the correct order of a reflex arc?",o:["Receptor → motor → relay → sensory → effector","Receptor → sensory neuron → relay neuron → motor neuron → effector","Effector → receptor → brain","Motor → sensory → receptor"],a:1,e:"The signal goes from the receptor to the spinal cord and back to the muscle."},
+  {q:"What is the gap between two neurons called?",o:["Axon","Myelin","Synapse","Dendrite"],a:2,e:"Signals cross the synapse using chemicals."}
+ ]
+},
+/* ---------- 7. REPRODUCTION ---------- */
+{
+ id:"reproduction", icon:"🌱", color:"#B93A6E", title:"Human Reproduction", sub:"Reproductive organs, pregnancy and health",
+ intro:"Reproduction keeps life going. This lesson helps students make healthy, responsible decisions.",
+ sections:[
+  {h:"Types of reproduction", ul:[
+   "Asexual reproduction: one parent only; offspring are identical (clones), for example bacteria dividing.",
+   "Sexual reproduction: two parents; their gametes (sperm and egg) fuse, and the offspring show variation."]},
+  {h:"Male reproductive organs", table:{head:["Organ","Function"],rows:[
+   ["Testis","Makes sperm and the hormone testosterone."],
+   ["Epididymis","Where sperm mature and are stored."],
+   ["Sperm duct (vas deferens)","Carries sperm to the urethra."],
+   ["Seminal vesicle and prostate gland","Make the fluid (semen) that feeds and carries sperm."],
+   ["Urethra and penis","Carry sperm and urine out of the body."]]}},
+  {h:"Female reproductive organs", table:{head:["Organ","Function"],rows:[
+   ["Ovary","Makes eggs (ova) and the hormones oestrogen and progesterone."],
+   ["Oviduct (fallopian tube)","Carries the egg towards the uterus; fertilisation usually happens here."],
+   ["Uterus (womb)","Muscular organ where the embryo grows."],
+   ["Cervix","The neck of the uterus, joining it to the vagina."],
+   ["Vagina","Where sperm enter; the birth canal."]]}},
+  {h:"The menstrual cycle", p:["The cycle averages about 28 days (it can vary from 21 to 35 days)."], ul:[
+   "Days 1–5: the lining of the uterus breaks down and leaves the body (menstruation).",
+   "Days 6–13: the lining rebuilds; an egg matures.",
+   "About day 14: ovulation, when an egg is released from the ovary.",
+   "Days 15–28: if the egg is not fertilised, hormone levels fall and the cycle repeats."]},
+  {h:"Fertilisation, pregnancy and birth", ul:[
+   "Fertilisation: a sperm fuses with an egg in the oviduct to form a zygote.",
+   "The zygote divides as it travels to the uterus and attaches to the lining (implantation).",
+   "The placenta passes oxygen and nutrients from the mother's blood to the foetus and waste in the opposite direction. The mother's and baby's blood do not mix.",
+   "Pregnancy lasts about 40 weeks (nine months).",
+   "Birth: muscles of the uterus contract to push the baby out.",
+   "Breast milk is the best food for a newborn and also protects against disease."]},
+  {h:"Puberty", p:["During puberty hormones change the body. In boys: deeper voice, facial hair and more muscle. In girls: breast development, wider hips and the start of menstruation. These changes are normal. If you have questions about your body, ask a teacher, parent or health worker."]},
+  {h:"Reproductive health", ul:[
+   "Sexually transmitted infections (STIs): HIV/AIDS, syphilis, gonorrhoea and others.",
+   "HIV is passed on through infected blood, unprotected sex, and from mother to child (during pregnancy, birth or breastfeeding). It is not passed on by shaking hands, hugging or sharing cups and plates.",
+   "Prevention: abstinence, using condoms correctly, being faithful to one tested partner, getting tested, and not sharing needles or razors.",
+   "Family planning helps people decide the number and timing of their children with health advice."]}
+ ],
+ terms:[["Zygote","The first cell formed after fertilisation"],["Ovulation","Release of an egg from the ovary"],["Placenta","The organ linking mother and foetus"],["Hormone","A chemical messenger carried in the blood"],["Testosterone","The main male sex hormone"]],
+ quiz:[
+  {q:"Where are sperm made?",o:["Epididymis","Testis","Prostate gland","Urethra"],a:1,e:"The testis makes sperm and testosterone."},
+  {q:"Where does fertilisation usually happen?",o:["Uterus","Ovary","Oviduct","Vagina"],a:2,e:"Sperm and egg meet in the oviduct."},
+  {q:"What is the job of the placenta?",o:["Make milk","Supply oxygen and food to the foetus","Make eggs","Store sperm"],a:1,e:"The placenta exchanges substances between mother and foetus."},
+  {q:"In a 28-day cycle, ovulation happens at about which day?",o:["Day 1","Day 7","Day 14","Day 28"],a:2,e:"Ovulation is around the middle of the cycle."},
+  {q:"Which of these does NOT spread HIV?",o:["Unprotected sex","Infected blood","Mother to child","Shaking hands"],a:3,e:"Shaking hands does not spread HIV."}
+ ]
+},
+/* ---------- 8. PLANTS ---------- */
+{
+ id:"plants", icon:"🌿", color:"#4E8A1F", title:"Plants", sub:"Plant parts, photosynthesis and plant reproduction",
+ intro:"Plants are the food producers of the Earth. They release oxygen and provide food for animals and people.",
+ sections:[
+  {h:"Main parts of a plant", table:{head:["Part","Function"],rows:[
+   ["Root","Anchors the plant; absorbs water and minerals; sometimes stores food (carrot, sweet potato)."],
+   ["Stem","Supports leaves; carries water and food."],
+   ["Leaf","Main site of photosynthesis; gas exchange through stomata."],
+   ["Flower","The reproductive organ of the plant."],
+   ["Fruit and seed","The seed grows into a new plant; the fruit protects and spreads the seed."]]}},
+  {h:"Photosynthesis", p:["Plants use light energy to make glucose from carbon dioxide and water, and release oxygen. It takes place in chloroplasts using chlorophyll.","Word equation: carbon dioxide + water → (light, chlorophyll) → glucose + oxygen","Chemical equation: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"], ul:[
+   "Needed: light, chlorophyll, carbon dioxide and water.",
+   "The rate of photosynthesis increases with light intensity, carbon dioxide concentration and a suitable temperature.",
+   "Glucose is changed into starch for storage or used for energy."]},
+  {h:"Transport of water and food", table:{head:["Tissue","Function","Direction"],rows:[
+   ["Xylem","Carries water and minerals","From roots up to the leaves"],
+   ["Phloem","Carries food (sugars) made by photosynthesis","From leaves to other parts of the plant"]]}},
+  {h:"Transpiration", p:["Transpiration is the loss of water vapour from the leaves through the stomata. It pulls water up from the roots and helps cool the plant. Heat, wind and dry air increase transpiration. Guard cells open and close the stomata."]},
+  {h:"Parts of a flower", table:{head:["Part","Function"],rows:[
+   ["Sepal","Protects the flower bud."],
+   ["Petal","Often brightly coloured; attracts insects."],
+   ["Stamen (male part)","Anther and filament; the anther makes pollen."],
+   ["Carpel (female part)","Stigma, style and ovary; the ovary contains ovules."]]}},
+  {h:"Sexual reproduction in plants", ul:[
+   "Pollination: transfer of pollen from the anther to the stigma, by insects (such as bees), wind or water.",
+   "Fertilisation: a pollen tube grows to the ovary and the male cell fuses with the ovule.",
+   "After fertilisation the ovule becomes a seed and the ovary becomes a fruit.",
+   "Seed dispersal: by wind, water, animals, or by the plant itself (explosive pods)."]},
+  {h:"Germination", p:["A seed needs water, oxygen and a suitable temperature to germinate. Most seeds do not need light or fertiliser to germinate, although light is needed for growth afterwards. After germination, the root (radicle) emerges first, then the shoot (plumule)."]},
+  {h:"Asexual reproduction in plants", ul:[
+   "Suckers or offshoots: enset is planted this way; coffee is planted as seedlings.",
+   "Cuttings: a piece of stem grows into a new plant (for example, sugarcane, roses).",
+   "Grafting: joining parts of two plants; used for fruit trees.",
+   "Advantage: fast, and the new plant is identical to the parent."]},
+  {h:"How plants help people", ul:[
+   "Food (teff, wheat, maize, legumes, fruit).",
+   "Producing oxygen and reducing carbon dioxide.",
+   "Medicine, clothing (cotton), timber and fuel.",
+   "Preventing soil erosion; protecting forests keeps the environment healthy."]}
+ ],
+ terms:[["Chlorophyll","Green pigment that absorbs light"],["Stomata","Tiny pores on leaves"],["Xylem","Tissue that carries water"],["Phloem","Tissue that carries food"],["Pollination","Transfer of pollen"]],
+ quiz:[
+  {q:"What are the products of photosynthesis?",o:["Glucose and oxygen","CO₂ and water","Starch and CO₂","Only oxygen and water"],a:0,e:"Glucose is made and oxygen is released."},
+  {q:"Which tissue carries water from the roots to the leaves?",o:["Phloem","Xylem","Stomata","Chloroplast"],a:1,e:"Xylem carries water and minerals upwards."},
+  {q:"Which tissue carries food (sugars)?",o:["Xylem","Phloem","Root hair","Cortex"],a:1,e:"Phloem carries sugars from leaves to other parts."},
+  {q:"Which part of the flower makes pollen?",o:["Stigma","Ovary","Anther","Petal"],a:2,e:"The anther is part of the stamen and makes pollen."},
+  {q:"Which of these is NOT needed for seed germination?",o:["Water","Oxygen","A suitable temperature","Fertiliser"],a:3,e:"A seed needs water, oxygen and warmth only."}
+ ]
+}
+];
+
+/* ============ HELPERS ============ */
+const app = document.getElementById("app");
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const best = id => (store.get("best") || {})[id];
+
+(function initTheme(){
+  const saved = store.get("theme");
+  const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.getElementById("theme").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next; store.set("theme", next);
+  });
+})();
+
+/* ============ QUESTIONS (shared by question of the day and quizzes) ============ */
+function optionsHTML(opts){ return opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join(""); }
+
+function wireQuestion(box, item, onAnswer){
+  const fb = box.querySelector(".fb");
+  box.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+    const i = +btn.dataset.i, ok = i === item.a;
+    box.querySelectorAll(".opt").forEach(b => { b.disabled = true; if(+b.dataset.i === item.a) b.classList.add("right"); });
+    if(!ok) btn.classList.add("wrong");
+    fb.textContent = (ok ? "✔ Correct! " : "✘ Not quite. ") + item.e;
+    if(onAnswer) onAnswer(ok);
+  }));
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  document.title = "Biology for Grades 9–12";
+  const all = TOPICS.flatMap(t => t.quiz.map(q => ({...q, topic:t})));
+  const day = Math.floor(Date.now()/86400000);
+  const item = all[day % all.length];
+  app.innerHTML = `
+    <section class="hero">
+      <h1>Biology for Grades 9–12</h1>
+      <p class="lead">Eight lessons with key terms and self-test questions. Easy to read on a phone.</p>
+      <div class="qod" id="qod">
+        <h2>Question of the day · ${esc(item.topic.title)}</h2>
+        <p class="q">${esc(item.q)}</p>
+        <div class="opts">${optionsHTML(item.o)}</div>
+        <p class="fb" aria-live="polite"></p>
+      </div>
+    </section>
+    <h2 class="list-title">Lessons</h2>
+    <ul class="topics">
+      ${TOPICS.map(t => { const b = best(t.id); return `
+      <li><a href="#/${t.id}" style="--c:${t.color}">
+        <span class="ic" aria-hidden="true">${t.icon}</span>
+        <span><span class="t">${esc(t.title)}</span><br><span class="s">${esc(t.sub)}</span></span>
+        ${b!=null ? `<span class="sc">${b}/${t.quiz.length}</span>` : ""}
+      </a></li>`; }).join("")}
+    </ul>`;
+  wireQuestion(document.getElementById("qod"), item);
+  window.scrollTo(0,0);
+}
+
+/* ============ LESSON PAGE ============ */
+function sectionHTML(s, idx){
+  let h = `<section class="sec" id="s${idx}"><h2>${esc(s.h)}</h2>`;
+  (s.p||[]).forEach(p => h += `<p>${esc(p)}</p>`);
+  if(s.ul) h += `<ul>${s.ul.map(li=>`<li>${esc(li)}</li>`).join("")}</ul>`;
+  if(s.table){
+    h += `<div class="tw"><table><thead><tr>${s.table.head.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+         s.table.rows.map(r=>`<tr>${r.map((c,i)=> i===0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("") +
+         `</tbody></table></div>`;
+  }
+  return h + `</section>`;
+}
+
+function renderTopic(id){
+  const idx = TOPICS.findIndex(t => t.id === id);
+  if(idx < 0) return renderHome();
+  const t = TOPICS[idx], prev = TOPICS[idx-1], next = TOPICS[idx+1];
+  document.title = t.title + " · Biology";
+  app.classList.remove("wrap");
+  app.innerHTML = `
+    <div class="lesson-head" style="--c:${t.color}"><div class="wrap">
+      <a class="back" href="#/">← Back to lessons</a>
+      <h1>${t.icon} ${esc(t.title)}</h1>
+      <p>${esc(t.intro)}</p>
+    </div></div>
+    <div class="wrap" style="--c:${t.color}">
+      <nav class="toc" aria-label="On this page">
+        ${t.sections.map((s,i)=>`<a href="#" data-go="s${i}">${esc(s.h)}</a>`).join("")}
+        <a href="#" data-go="terms">Key terms</a><a href="#" data-go="quiz">Quiz</a>
+      </nav>
+      ${t.sections.map(sectionHTML).join("")}
+      <section class="sec" id="terms"><h2>Key terms</h2><dl class="terms">
+        ${t.terms.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}
+      </dl></section>
+      <section class="sec" id="quiz"><h2>Test yourself</h2><div class="quiz" id="quizbox"></div></section>
+      <div class="row"><button class="btn alt" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+      <div class="pn">
+        ${prev ? `<a href="#/${prev.id}">← ${esc(prev.title)}</a>` : `<span></span>`}
+        ${next ? `<a class="n" href="#/${next.id}">${esc(next.title)} →</a>` : `<span></span>`}
+      </div>
+    </div>`;
+  app.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); document.getElementById(a.dataset.go).scrollIntoView({behavior:"smooth"});
+  }));
+  buildQuiz(t);
+  window.scrollTo(0,0);
+}
+
+/* ============ QUIZ ============ */
+function buildQuiz(t){
+  const box = document.getElementById("quizbox");
+  let correct = 0, done = 0;
+  box.innerHTML = t.quiz.map((q,i)=>`
+    <div class="qwrap" data-q="${i}">
+      <p class="qn">${i+1}. ${esc(q.q)}</p>
+      <div class="opts">${optionsHTML(q.o)}</div>
+      <p class="fb" aria-live="polite"></p>
+    </div>`).join("") + `<div class="score" id="score" aria-live="polite">0 / ${t.quiz.length}</div>
+    <div class="row"><button class="btn alt" id="again">Try again</button></div>`;
+  box.querySelectorAll(".qwrap").forEach(w => {
+    const item = t.quiz[+w.dataset.q];
+    wireQuestion(w, item, ok => {
+      done++; if(ok) correct++;
+      document.getElementById("score").textContent = `${correct} / ${t.quiz.length}`;
+      if(done === t.quiz.length){
+        const b = store.get("best") || {};
+        if(b[t.id] == null || correct > b[t.id]) b[t.id] = correct;
+        store.set("best", b);
+        document.getElementById("score").textContent =
+          `Finished! Score: ${correct} / ${t.quiz.length}` + (correct===t.quiz.length ? " 🎉" : " — read the lesson again and retry");
+      }
+    });
+  });
+  document.getElementById("again").addEventListener("click", () => buildQuiz(t));
+}
+
+/* ============ SEARCH ============ */
+function renderSearch(q){
+  app.classList.add("wrap");
+  const needle = q.trim().toLowerCase();
+  const hits = [];
+  TOPICS.forEach(t => {
+    const inTitle = (t.title + " " + t.sub).toLowerCase().includes(needle);
+    t.sections.forEach((s,i) => {
+      const txt = [s.h, ...(s.p||[]), ...(s.ul||[]), ...(s.table ? s.table.rows.flat() : [])].join(" ").toLowerCase();
+      if(txt.includes(needle)) hits.push({t, s, i});
+    });
+    t.terms.forEach(([a,b]) => { if((a+" "+b).toLowerCase().includes(needle)) hits.push({t, s:{h:"Term: "+a}, i:"terms"}); });
+    if(inTitle && !hits.some(h=>h.t===t)) hits.push({t, s:{h:"Full lesson"}, i:"top"});
+  });
+  app.innerHTML = `<h2 class="list-title">Results for "${esc(q)}" (${hits.length})</h2>` +
+    (hits.length ? hits.slice(0,40).map(h => `
+      <div class="found"><a href="#/${h.t.id}" data-sec="${h.i}">${h.t.icon} ${esc(h.t.title)}</a><span>${esc(h.s.h)}</span></div>`).join("")
+     : `<p>No results. Try another word, for example "heart", "mitochondria" or "xylem".</p>`);
+  app.querySelectorAll("[data-sec]").forEach(a => a.addEventListener("click", () => {
+    const sec = a.dataset.sec;
+    document.getElementById("q").value = "";
+    setTimeout(() => { const el = document.getElementById(sec === "terms" ? "terms" : "s"+sec); if(el) el.scrollIntoView({behavior:"smooth"}); }, 80);
+  }));
+}
+document.getElementById("q").addEventListener("input", e => {
+  const v = e.target.value;
+  if(v.trim().length >= 2) renderSearch(v); else route();
+});
+
+/* ============ ROUTER (hash routing) ============ */
+function route(){
+  const id = (location.hash.replace(/^#\/?/, "") || "").trim();
+  app.classList.add("wrap");
+  if(!id) renderHome(); else renderTopic(id);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
